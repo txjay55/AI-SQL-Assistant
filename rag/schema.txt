@@ -1,0 +1,174 @@
+DATABASE: E-COMMERCE DATABASE
+
+This database represents an e-commerce business.
+It contains customers, products, orders, and order items.
+
+
+==================================================
+TABLE: customers
+==================================================
+
+Purpose:
+Stores information about customers.
+
+Columns:
+
+customer_id:
+Unique identifier for each customer.
+Primary key.
+
+customer_name:
+Full name of the customer.
+
+email:
+Customer's email address.
+Each email is unique.
+
+city:
+City where the customer lives.
+
+
+==================================================
+TABLE: products
+==================================================
+
+Purpose:
+Stores information about products available for sale.
+
+Columns:
+
+product_id:
+Unique identifier for each product.
+Primary key.
+
+product_name:
+Name of the product.
+
+category:
+Product category.
+Possible categories include:
+Electronics, Books, Clothing, Sports, Furniture.
+
+price:
+Selling price of the product.
+
+
+==================================================
+TABLE: orders
+==================================================
+
+Purpose:
+Stores customer orders.
+
+Columns:
+
+order_id:
+Unique identifier for each order.
+Primary key.
+
+customer_id:
+Identifies the customer who placed the order.
+Foreign key referencing customers.customer_id.
+
+order_date:
+Date when the order was placed.
+
+
+==================================================
+TABLE: order_items
+==================================================
+
+Purpose:
+Stores individual products contained in each order.
+
+Columns:
+
+order_item_id:
+Unique identifier for each order item.
+Primary key.
+
+order_id:
+Identifies the order.
+Foreign key referencing orders.order_id.
+
+product_id:
+Identifies the purchased product.
+Foreign key referencing products.product_id.
+
+quantity:
+Number of units of the product purchased.
+
+
+==================================================
+TABLE RELATIONSHIPS
+==================================================
+
+customers → orders
+
+customers.customer_id = orders.customer_id
+
+One customer can have many orders.
+
+
+orders → order_items
+
+orders.order_id = order_items.order_id
+
+One order can contain multiple order items.
+
+
+products → order_items
+
+products.product_id = order_items.product_id
+
+One product can appear in many order items.
+
+
+==================================================
+IMPORTANT BUSINESS LOGIC
+==================================================
+
+Revenue is calculated as:
+
+revenue = products.price * order_items.quantity
+
+Total customer spending can be calculated by joining:
+
+customers
+→ orders
+→ order_items
+→ products
+
+Total product revenue can be calculated by joining:
+
+products
+→ order_items
+→ orders
+
+
+==================================================
+SQL GENERATION RULES
+==================================================
+
+Use only tables and columns documented in this schema.
+
+Use JOIN conditions based on the relationships described above.
+
+For revenue calculations, use:
+
+products.price * order_items.quantity
+
+Only generate SELECT queries.
+
+Never generate:
+
+INSERT
+UPDATE
+DELETE
+DROP
+ALTER
+TRUNCATE
+
+The database is SQLite.
+
+For dates, use SQLite-compatible date functions.
